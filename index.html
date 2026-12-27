@@ -3,101 +3,121 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>АРМ Диспетчера-Логиста — Забайкальский транспортный узел (Ж/Д + Авто)</title>
+  <title>АРМ Диспетчера-Логиста — Управление грузовыми перевозками РФ</title>
+  <link rel="stylesheet" href="https://unpkg.com" />
   <style>
     :root {
-      --bg: #07111f;
-      --card: #0d1c30;
-      --border: #1e3a5f;
-      --accent: #00b4ff;
-      --gold: #facc15;
-      --green: #22c55e;
-      --red: #ef4444;
-      --text: #e2e8f0;
-      --muted: #94a3b8;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --accent-red: #dc2626;
+      --text: #0f172a;
+      --muted: #475569;
+      --success: #15803d;
+      --warning: #b45309;
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0; font-family: 'Segoe UI', system-ui, sans-serif;
-      background: var(--bg); color: var(--text); line-height: 1.5;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
     }
     header {
-      background: linear-gradient(90deg, #091729 0%, #0f294a 100%);
-      border-bottom: 2px solid var(--accent);
-      padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      background: #ffffff;
+      border-bottom: 3px solid var(--primary);
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
     }
-    .logo-title { font-size: 19px; font-weight: 800; color: #fff; letter-spacing: 0.5px; }
-    .logo-sub { font-size: 12px; color: var(--accent); font-weight: 600; }
-    .badge-edu {
-      background: rgba(250, 204, 21, 0.14); border: 1px solid var(--gold);
-      color: var(--gold); padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 700;
+    .brand-title { font-size: 18px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 10px; }
+    .brand-tag {
+      background: var(--accent-red); color: #fff; font-size: 11px;
+      font-weight: 800; padding: 3px 8px; border-radius: 4px; letter-spacing: 0.5px;
     }
-    .container { max-width: 1260px; margin: 0 auto; padding: 20px; }
-    .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+    .brand-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .edu-pill {
+      background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a;
+      padding: 6px 14px; border-radius: 6px; font-size: 12.5px; font-weight: 700;
+    }
+    .container { max-width: 1320px; margin: 0 auto; padding: 20px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
     .tab-btn {
-      background: var(--card); border: 1px solid var(--border); color: var(--text);
-      padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 13.5px; transition: 0.2s;
+      background: #ffffff; border: 1px solid var(--border); color: var(--text);
+      padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 13.5px;
+      transition: 0.15s;
     }
-    .tab-btn.active, .tab-btn:hover { background: var(--accent); color: #04101f; border-color: var(--accent); }
+    .tab-btn:hover { background: #f8fafc; border-color: #94a3b8; }
+    .tab-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
     .panel { display: none; }
     .panel.active { display: block; }
-    .grid-2 { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; }
-    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+    .grid-main { display: grid; grid-template-columns: 410px 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 980px) { .grid-main { grid-template-columns: 1fr; } }
     .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
-      padding: 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      padding: 20px; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
-    h2, h3 { margin-top: 0; color: #fff; }
-    label { display: block; font-size: 12.5px; color: var(--muted); margin: 12px 0 5px; font-weight: 600; }
+    h2, h3 { margin: 0 0 12px; color: #0f172a; font-size: 17px; }
+    label { display: block; font-size: 12.5px; color: var(--muted); margin: 11px 0 4px; font-weight: 700; }
     select, input {
-      width: 100%; padding: 10px 12px; border-radius: 6px; border: 1px solid var(--border);
-      background: #060e1a; color: #fff; font-size: 14px;
+      width: 100%; padding: 9px 12px; border-radius: 6px; border: 1px solid var(--border);
+      background: #ffffff; color: #0f172a; font-size: 14px; font-weight: 500;
     }
+    select:focus, input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12); }
     .btn-primary {
-      margin-top: 16px; width: 100%; padding: 12px; background: var(--accent); color: #04101f;
-      border: none; border-radius: 6px; font-weight: 800; font-size: 14.5px; cursor: pointer;
+      margin-top: 16px; width: 100%; padding: 11px; background: var(--primary); color: #ffffff;
+      border: none; border-radius: 6px; font-weight: 700; font-size: 14px; cursor: pointer;
     }
-    .btn-primary:hover { filter: brightness(1.1); }
-    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
-    .kpi {
-      background: #071221; border: 1px solid var(--border); border-left: 4px solid var(--accent);
-      padding: 12px; border-radius: 6px;
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-swap {
+      background: #f1f5f9; border: 1px solid var(--border); color: #334155;
+      padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: 700; cursor: pointer; float: right;
     }
-    .kpi-val { font-size: 20px; font-weight: 800; color: #fff; }
-    .kpi-lbl { font-size: 11.5px; color: var(--muted); }
+    .btn-swap:hover { background: #e2e8f0; }
 
-    /* Схема транспортного коридора */
-    .corridor-map {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      overflow-x: auto; padding: 24px 12px; background: #060e1a; border-radius: 8px; border: 1px solid var(--border);
-    }
-    .node-box {
-      min-width: 175px; background: #0d1f36; border: 2px solid var(--accent);
-      border-radius: 8px; padding: 12px; text-align: center; position: relative;
-    }
-    .node-box.warn { border-color: var(--gold); }
-    .node-box.crit { border-color: var(--red); }
-    .link-line { flex: 1; min-width: 45px; height: 4px; background: var(--accent); position: relative; }
-    .link-line span {
-      position: absolute; top: -20px; left: 50%; transform: translateX(-50%);
-      font-size: 11px; color: var(--muted); white-space: nowrap;
+    /* Карта Яндекса */
+    #yandex-map-box {
+      width: 100%; height: 460px; border-radius: 8px; border: 1px solid var(--border); z-index: 1;
     }
 
-    /* Прогресс-бары загрузки ПС */
-    .bar-wrap { background: #060e1a; height: 22px; border-radius: 6px; overflow: hidden; border: 1px solid var(--border); margin: 6px 0 14px; }
-    .bar-fill { height: 100%; background: var(--green); transition: width 0.4s; display: flex; align-items: center; padding-left: 8px; font-size: 12px; font-weight: 800; color: #04101f; }
+    /* Показатели KPI */
+    .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 760px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-card {
+      background: #f8fafc; border: 1px solid var(--border); border-top: 3px solid var(--primary);
+      border-radius: 6px; padding: 12px 14px;
+    }
+    .kpi-val { font-size: 20px; font-weight: 800; color: #0f172a; }
+    .kpi-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
-    /* Бланк накладной */
+    /* Таблицы и прогресс */
+    .data-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+    .data-table th { background: #f1f5f9; color: #334155; text-align: left; padding: 10px 12px; border: 1px solid var(--border); }
+    .data-table td { padding: 10px 12px; border: 1px solid var(--border); background: #fff; }
+    .bar-track { background: #e2e8f0; height: 22px; border-radius: 5px; overflow: hidden; margin: 6px 0 14px; }
+    .bar-fill {
+      height: 100%; background: var(--primary); color: #fff; font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; padding-left: 10px; transition: width 0.35s;
+    }
+
+    /* Печатный бланк ТТН */
     .doc-sheet {
-      background: #ffffff; color: #111827; padding: 28px; border-radius: 6px;
-      font-family: 'Times New Roman', serif; max-width: 820px; margin: 0 auto;
+      background: #ffffff; color: #000000; padding: 32px; border: 1px solid #94a3b8;
+      font-family: 'Times New Roman', Times, serif; max-width: 840px; margin: 0 auto;
     }
     .doc-sheet table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
-    .doc-sheet td, .doc-sheet th { border: 1px solid #374151; padding: 8px 10px; text-align: left; }
+    .doc-sheet td, .doc-sheet th { border: 1px solid #1e293b; padding: 8px 10px; }
     @media print {
       header, .tabs, .no-print { display: none !important; }
       body { background: #fff; }
-      .doc-sheet { box-shadow: none; padding: 0; }
+      .doc-sheet { border: none; padding: 0; }
     }
   </style>
 </head>
@@ -105,254 +125,376 @@
 
 <header>
   <div>
-    <div class="logo-title">🚆 АРМ ДИСПЕТЧЕРА-ЛОГИСТА • ЗАБАЙКАЛЬСКИЙ ТРАНСПОРТНЫЙ УЗЕЛ</div>
-    <div class="logo-sub">Специальность 23.02.01 «Организация перевозок и управление на транспорте» • ЧПТК</div>
+    <div class="brand-title">
+      <span class="brand-tag">ЛОГИСТИКА РФ</span>
+      <span>АРМ Диспетчера-Логиста: Управление перевозками (Ж/Д + Авто)</span>
+    </div>
+    <div class="brand-sub">Специальность 23.02.01 «Организация перевозок и управление на транспорте» • Полигон: Забайкальский узел — Сеть дорог РФ</div>
   </div>
-  <div class="badge-edu">Коридор: Транссиб — А-350 — МАПП Забайкальск (КНР)</div>
+  <div class="edu-pill">Картография: Яндекс.Карты • База: 48 узлов РФ</div>
 </header>
 
 <div class="container">
   <div class="tabs no-print">
-    <button class="tab-btn active" onclick="openTab('tab-map', this)">1. Схема узла и диспетчеризация</button>
-    <button class="tab-btn" onclick="openTab('tab-calc', this)">2. Расчёт рейса и выбор ПС</button>
-    <button class="tab-btn" onclick="openTab('tab-load', this)">3. Загрузка вагона / автопоезда</button>
-    <button class="tab-btn" onclick="openTab('tab-doc', this)">4. Накладная ТТН / Вагонный лист</button>
+    <button class="tab-btn active" onclick="switchTab('tab-route', this)">1. Карта маршрута и расчёт рейса</button>
+    <button class="tab-btn" onclick="switchTab('tab-load', this)">2. Загрузка ПС и осевые нагрузки</button>
+    <button class="tab-btn" onclick="switchTab('tab-nodes', this)">3. Оперативный статус узлов ЗабЖД</button>
+    <button class="tab-btn" onclick="switchTab('tab-doc', this)">4. Транспортная накладная (ТТН)</button>
   </div>
 
-  <!-- ВКЛАДКА 1: СХЕМА УЗЛА -->
-  <div id="tab-map" class="panel active">
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-        <h2 style="margin:0;">Оперативная обстановка на полигоне Забайкальской Ж/Д и трассе А-350</h2>
-        <div style="display:flex; gap:8px;">
-          <button class="tab-btn" onclick="setTrafficMode('normal')">Штатный режим</button>
-          <button class="tab-btn" style="border-color:var(--gold); color:var(--gold);" onclick="setTrafficMode('peak')">Пик экспорта (перегруз КНР)</button>
-        </div>
-      </div>
-
-      <div class="corridor-map" id="corridor-nodes"></div>
-
-      <div class="kpi-grid" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin-top:18px;">
-        <div class="kpi"><div class="kpi-val" id="m-cap">94%</div><div class="kpi-lbl">Пропускная способность ст. Забайкальск</div></div>
-        <div class="kpi" style="border-left-color:var(--gold);"><div class="kpi-val" id="m-gauge">4.5 часа</div><div class="kpi-lbl">Средний перегруз 1520 мм → 1435 мм</div></div>
-        <div class="kpi" style="border-left-color:var(--green);"><div class="kpi-val" id="m-auto">Свободно</div><div class="kpi-lbl">Обходной коридор А-350 (Чита — Забайкальск)</div></div>
-        <div class="kpi"><div class="kpi-val" id="m-rec">Рекомендация</div><div class="kpi-lbl" id="m-rec-text">Оптимальна прямая Ж/Д отправка</div></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ВКЛАДКА 2: КАЛЬКУЛЯТОР ПЕРЕВОЗКИ -->
-  <div id="tab-calc" class="panel">
-    <div class="grid-2">
+  <!-- ВКЛАДКА 1: ЯНДЕКС КАРТА + РАСЧЁТ ПО ГОРОДАМ РОССИИ -->
+  <div id="tab-route" class="panel active">
+    <div class="grid-main">
       <div class="card">
-        <h3>Параметры заявки на перевозку</h3>
-        <label>Направление (Маршрут):</label>
-        <select id="inp-route">
-          <option value="485|Чита-II — Забайкальск (КНР)">Чита-II — Забайкальск (485 км)</option>
-          <option value="105|Чита-II — Карымская (Транссиб)">Чита-II — Карымская (105 км)</option>
-          <option value="1110|Иркутск-Сорт. — Чита-II">Иркутск-Сортировочный — Чита-II (1110 км)</option>
-          <option value="6198|Москва-Товарная — Чита-II">Москва-Товарная — Чита-II (6198 км)</option>
-        </select>
+        <h3>Параметры перевозки по сети РФ</h3>
 
-        <label>Вид сообщения (Технология перевозки):</label>
-        <select id="inp-mode">
+        <label>Пункт отправления (Город / Станция):</label>
+        <select id="city-from" onchange="recalcAll()"></select>
+
+        <label>
+          Пункт назначения (Город / Станция):
+          <button type="button" class="btn-swap" onclick="swapCities()">⇅ Поменять местами</button>
+        </label>
+        <select id="city-to" onchange="recalcAll()"></select>
+
+        <label>Вид сообщения:</label>
+        <select id="tr-mode" onchange="recalcAll()">
           <option value="rail">Железнодорожный транспорт (ОАО «РЖД»)</option>
-          <option value="auto">Автомобильный транспорт (Трасса А-350 / Р-258)</option>
-          <option value="multi">Мультимодальная схема (Ж/Д до Читы + Автодоставка)</option>
+          <option value="auto">Автомобильный транспорт (Федеральные трассы)</option>
+          <option value="multi">Смешанное (Ж/Д магистраль + Автодоставка)</option>
         </select>
 
-        <label>Наименование и род груза:</label>
-        <select id="inp-cargo">
-          <option value="container|Контейнерные грузы (ТНП, оборудование)">Контейнерные грузы (ТНП, комплектующие)</option>
-          <option value="timber|Пиломатериалы и лесопродукция">Пиломатериалы и лесопродукция (пакеты)</option>
-          <option value="coal|Каменный уголь / рудный концентрат">Навалочные грузы (уголь, руда)</option>
-          <option value="packaged|Тарно-штучные грузы на паллетах">Тарно-штучные грузы на европаллетах</option>
+        <label>Номенклатура груза:</label>
+        <select id="cargo-type" onchange="recalcAll()">
+          <option value="container|Контейнерные грузы (оборудование, ТНП)">Контейнерные грузы (20/40 фут.)</option>
+          <option value="timber|Пиломатериалы и лесопродукция">Пиломатериалы и лесопродукция</option>
+          <option value="bulk|Навалочные грузы (уголь, руда, щебень)">Навалочные грузы (уголь, концентрат)</option>
+          <option value="pallet|Тарно-штучные грузы на европаллетах">Тарно-штучные грузы на паллетах</option>
         </select>
 
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
           <div>
-            <label>Масса партии груза (тонн):</label>
-            <input type="number" id="inp-weight" value="62" min="1" max="5000">
+            <label>Масса партии (т):</label>
+            <input type="number" id="cargo-weight" value="60" min="1" max="5000" oninput="recalcAll()">
           </div>
           <div>
             <label>Объём груза (м³):</label>
-            <input type="number" id="inp-vol" value="76" min="1" max="6000">
+            <input type="number" id="cargo-vol" value="74" min="1" max="5000" oninput="recalcAll()">
           </div>
         </div>
 
-        <button class="btn-primary" onclick="calculateLogistics()">Рассчитать перевозку и подобрать ПС →</button>
+        <button class="btn-primary" onclick="recalcAll()">Выполнить расчёт и построить маршрут</button>
       </div>
 
       <div class="card">
-        <h3>Результаты эксплуатационного расчёта</h3>
-        <div class="kpi-grid">
-          <div class="kpi"><div class="kpi-val" id="res-ps">1 вагон</div><div class="kpi-lbl">Потребный подвижной состав</div></div>
-          <div class="kpi" style="border-left-color:var(--gold);"><div class="kpi-val" id="res-time">1.8 сут.</div><div class="kpi-lbl">Нормативный срок доставки</div></div>
-          <div class="kpi" style="border-left-color:var(--green);"><div class="kpi-val" id="res-cost">142 500 ₽</div><div class="kpi-lbl">Расчётная провозная плата</div></div>
-          <div class="kpi"><div class="kpi-val" id="res-tkm">30 070 т·км</div><div class="kpi-lbl">Грузооборот (т·км)</div></div>
+        <div class="kpi-row">
+          <div class="kpi-card"><div class="kpi-val" id="out-dist">485 км</div><div class="kpi-lbl">Тарифное расстояние</div></div>
+          <div class="kpi-card" style="border-top-color:var(--success);"><div class="kpi-val" id="out-units">1 ед. ПС</div><div class="kpi-lbl">Потребный парк</div></div>
+          <div class="kpi-card" style="border-top-color:var(--warning);"><div class="kpi-val" id="out-days">1.9 сут.</div><div class="kpi-lbl">Нормативный срок</div></div>
+          <div class="kpi-card" style="border-top-color:var(--accent-red);"><div class="kpi-val" id="out-cost">146 800 ₽</div><div class="kpi-lbl">Провозная плата</div></div>
         </div>
 
-        <div style="margin-top:18px; padding:14px; background:#060e1a; border-radius:8px; border:1px solid var(--border);">
-          <div style="font-size:12px; color:var(--accent); font-weight:800; margin-bottom:4px;">РЕКОМЕНДОВАННЫЙ ПОДВИЖНОЙ СОСТАВ:</div>
-          <div id="res-ps-name" style="font-size:15px; font-weight:700; color:#fff;">Фитинговая платформа мод. 13-2114 (г/п 72 т)</div>
-          <div id="res-ps-note" style="font-size:13px; color:var(--muted); margin-top:6px;">Коэффициент использования грузоподъёмности: 86%. Осевая нагрузка в пределах нормы (21.5 тс/ось).</div>
+        <div id="yandex-map-box"></div>
+
+        <div style="margin-top:14px; padding:12px 14px; background:#f8fafc; border:1px solid var(--border); border-left:4px solid var(--primary); border-radius:6px; font-size:13.5px;">
+          <b>Подобранный подвижной состав:</b> <span id="out-ps-desc">Фитинговая платформа мод. 13-2114 (г/п 72 т)</span><br>
+          <span style="color:var(--muted);" id="out-ps-extra">Грузооборот: 29 100 т·км • Коэффициент использования грузоподъёмности: 83%.</span>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ВКЛАДКА 3: СХЕМА ЗАГРУЗКИ -->
+  <!-- ВКЛАДКА 2: ЗАГРУЗКА ПС -->
   <div id="tab-load" class="panel">
     <div class="card">
-      <h3>Контроль загрузки и осевой нагрузки подвижного состава</h3>
-      <p style="color:var(--muted); font-size:13.5px;">Автоматическая проверка соответствия Техническим условиям размещения и крепления грузов (ТУ ЦМ-943) и Постановлению Правительства РФ № 2200.</p>
+      <h2>Расчёт загрузки подвижного состава и проверка осевых нагрузок</h2>
+      <p style="color:var(--muted); font-size:14px;">Контроль соблюдения Технических условий размещения и крепления грузов (ТУ ЦМ-943) и весогабаритных норм автодорог РФ.</p>
 
-      <div style="margin-top:18px;">
-        <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700;">
-          <span>Использование грузоподъёмности единицы ПС:</span>
-          <span id="lbl-mass-pct">86%</span>
+      <div style="max-width:720px; margin-top:18px;">
+        <div style="display:flex; justify-content:space-between; font-weight:700; font-size:13.5px;">
+          <span>Загрузка по грузоподъёмности (массе):</span>
+          <span id="txt-mass-pct">83%</span>
         </div>
-        <div class="bar-wrap"><div class="bar-fill" id="bar-mass" style="width:86%;">86%</div></div>
+        <div class="bar-track"><div class="bar-fill" id="bar-mass-el" style="width:83%;">83%</div></div>
 
-        <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700;">
-          <span>Использование вместимости кузова / контейнера:</span>
-          <span id="lbl-vol-pct">78%</span>
+        <div style="display:flex; justify-content:space-between; font-weight:700; font-size:13.5px;">
+          <span>Заполнение полезного объёма кузова / контейнера:</span>
+          <span id="txt-vol-pct">76%</span>
         </div>
-        <div class="bar-wrap"><div class="bar-fill" id="bar-vol" style="width:78%; background:var(--accent);">78%</div></div>
+        <div class="bar-track"><div class="bar-fill" id="bar-vol-el" style="width:76%; background:#0284c7;">76%</div></div>
       </div>
 
-      <svg viewBox="0 0 700 170" style="width:100%; max-width:700px; display:block; margin:16px auto; background:#060e1a; border:1px solid var(--border); border-radius:8px; padding:10px;">
-        <rect x="60" y="30" width="580" height="85" rx="4" fill="rgba(0,180,255,0.12)" stroke="#00b4ff" stroke-width="2"/>
-        <rect id="svg-cargo-block" x="70" y="42" width="480" height="65" fill="rgba(250,204,21,0.35)" stroke="#facc15" stroke-width="2"/>
-        <text x="350" y="79" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle" id="svg-cargo-txt">ГРУЗ РАЗМЕЩЁН РАВНОМЕРНО (ЦЕНТР ТЯЖЕСТИ В ДОПУСКЕ)</text>
-        <line x1="30" y1="122" x2="670" y2="122" stroke="#94a3b8" stroke-width="4"/>
-        <circle cx="130" cy="140" r="16" fill="#1e293b" stroke="#00b4ff" stroke-width="3"/>
-        <circle cx="185" cy="140" r="16" fill="#1e293b" stroke="#00b4ff" stroke-width="3"/>
-        <circle cx="515" cy="140" r="16" fill="#1e293b" stroke="#00b4ff" stroke-width="3"/>
-        <circle cx="570" cy="140" r="16" fill="#1e293b" stroke="#00b4ff" stroke-width="3"/>
-      </svg>
+      <table class="data-table">
+        <tr>
+          <th>Контролируемый параметр</th>
+          <th>Нормативное значение</th>
+          <th>Расчётное значение</th>
+          <th>Статус допуска</th>
+        </tr>
+        <tr>
+          <td>Статическая нагрузка на ось (Ж/Д колея 1520 мм)</td>
+          <td>Не более 23,5 тс/ось</td>
+          <td id="tbl-axle">21,2 тс/ось</td>
+          <td style="color:var(--success); font-weight:700;">В пределах нормы</td>
+        </tr>
+        <tr>
+          <td>Смещение центра тяжести груза</td>
+          <td>Не более 100 мм от продольной оси</td>
+          <td>24 мм (равномерная укладка)</td>
+          <td style="color:var(--success); font-weight:700;">Соответствует ТУ</td>
+        </tr>
+        <tr>
+          <td>Потребность в крепёжном реквизите</td>
+          <td>Растяжки, упорные бруски, ЗПУ</td>
+          <td>4 запорно-пломбировочных устройства</td>
+          <td style="color:var(--primary); font-weight:700;">Сформировано</td>
+        </tr>
+      </table>
     </div>
   </div>
 
-  <!-- ВКЛАДКА 4: ДОКУМЕНТ -->
+  <!-- ВКЛАДКА 3: ОПЕРАТИВНЫЙ СТАТУС УЗЛОВ ЗАБЖД -->
+  <div id="tab-nodes" class="panel">
+    <div class="card">
+      <h2>Оперативная обстановка на ключевых станциях Забайкальского транспортного узла</h2>
+      <table class="data-table">
+        <tr>
+          <th>Станция / Погранпереход</th>
+          <th>Специализация узла</th>
+          <th>Средний простой транзитного вагона</th>
+          <th>Загрузка мощностей</th>
+          <th>Диспетчерское решение</th>
+        </tr>
+        <tr>
+          <td><b>Ст. Чита-II</b></td>
+          <td>Участковая станция, переработка сборных грузов и контейнеров</td>
+          <td>6,4 часа</td>
+          <td>84%</td>
+          <td style="color:var(--success); font-weight:700;">Штатный график движения</td>
+        </tr>
+        <tr>
+          <td><b>Ст. Карымская</b></td>
+          <td>Сортировочный узел (разветвление Транссиба и Южного хода)</td>
+          <td>8,2 часа</td>
+          <td>91%</td>
+          <td style="color:var(--primary); font-weight:700;">Приоритет контейнерным поездам</td>
+        </tr>
+        <tr>
+          <td><b>Ст. Борзя</b></td>
+          <td>Участковая станция Южного хода ЗабЖД</td>
+          <td>4,1 часа</td>
+          <td>76%</td>
+          <td style="color:var(--success); font-weight:700;">Свободная пропускная способность</td>
+        </tr>
+        <tr>
+          <td><b>МАПП Забайкальск — Маньчжурия</b></td>
+          <td>Сухопутный погранпереход (перегруз 1520 мм ↔ 1435 мм)</td>
+          <td>11,5 часов</td>
+          <td>98%</td>
+          <td style="color:var(--warning); font-weight:700;">Срочные партии — автопоездами по А-350</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ВКЛАДКА 4: ПЕЧАТНЫЙ ДОКУМЕНТ -->
   <div id="tab-doc" class="panel">
     <div class="no-print" style="text-align:right; margin-bottom:12px;">
       <button class="btn-primary" style="width:auto; padding:10px 22px; margin:0;" onclick="window.print()">🖨️ Распечатать / Сохранить в PDF</button>
     </div>
-    <div class="doc-sheet" id="doc-preview"></div>
+    <div class="doc-sheet" id="doc-sheet-box"></div>
   </div>
 </div>
 
+<script src="https://unpkg.com"></script>
 <script>
-  function openTab(id, btn) {
+  // База крупных транспортных узлов и городов России [Название, широта, долгота]
+  const RU_CITIES = [
+    ["Чита (ст. Чита-II)", 52.0336, 113.5010],
+    ["Забайкальск (МАПП КНР)", 49.6500, 117.3333],
+    ["Карымская (Узел ЗабЖД)", 51.6167, 114.3500],
+    ["Борзя", 50.3833, 116.5167],
+    ["Могоча", 53.7333, 119.7667],
+    ["Краснокаменск", 50.0975, 118.0369],
+    ["Москва (Московский узел)", 55.7558, 37.6173],
+    ["Санкт-Петербург", 59.9343, 30.3351],
+    ["Улан-Удэ", 51.8348, 107.5845],
+    ["Иркутск (Иркутск-Сорт.)", 52.2869, 104.3050],
+    ["Красноярск", 56.0153, 92.8932],
+    ["Новосибирск (Инская)", 55.0084, 82.9357],
+    ["Омск", 54.9885, 73.3242],
+    ["Тюмень", 57.1522, 65.5272],
+    ["Екатеринбург (Свердловск-Сорт.)", 56.8389, 60.6057],
+    ["Челябинск", 55.1644, 61.4368],
+    ["Пермь", 58.0105, 56.2502],
+    ["Уфа", 54.7388, 55.9721],
+    ["Самара", 53.1959, 50.1002],
+    ["Казань", 55.7961, 49.1064],
+    ["Нижний Новгород", 56.3269, 44.0059],
+    ["Воронеж", 51.6720, 39.1843],
+    ["Ростов-на-Дону", 47.2357, 39.7015],
+    ["Краснодар", 45.0355, 38.9753],
+    ["Новороссийск (Морской порт)", 44.7239, 37.7687],
+    ["Волгоград", 48.7080, 44.5133],
+    ["Саратов", 51.5336, 46.0343],
+    ["Архангельск", 64.5399, 40.5158],
+    ["Мурманск (Порт)", 68.9585, 33.0827],
+    ["Калининград", 54.7104, 20.4522],
+    ["Кемерово", 55.3547, 86.0861],
+    ["Новокузнецк", 53.7596, 87.1216],
+    ["Барнаул", 53.3479, 83.7798],
+    ["Томск", 56.4846, 84.9476],
+    ["Абакан", 53.7211, 91.4424],
+    ["Братск (БАМ)", 56.1514, 101.6342],
+    ["Северобайкальск (БАМ)", 55.6372, 109.3228],
+    ["Тында (Столица БАМа)", 55.1558, 124.7239],
+    ["Сковородино", 53.9833, 123.9167],
+    ["Благовещенск", 50.2907, 127.5272],
+    ["Белогорск", 50.9167, 128.4833],
+    ["Биробиджан", 48.7946, 132.9218],
+    ["Хабаровск", 48.4802, 135.0719],
+    ["Комсомольск-на-Амуре", 50.5499, 137.0079],
+    ["Ванино (Порт)", 49.0864, 140.2564],
+    ["Уссурийск", 43.7972, 131.9517],
+    ["Владивосток (Порт)", 43.1155, 131.8855],
+    ["Находка (Порт Восточный)", 42.8138, 132.8735]
+  ];
+
+  // Заполняем выпадающие списки городов
+  const selFrom = document.getElementById('city-from');
+  const selTo = document.getElementById('city-to');
+  RU_CITIES.forEach((c, idx) => {
+    selFrom.add(new Option(c[0], idx));
+    selTo.add(new Option(c[0], idx));
+  });
+  selFrom.value = 0; // Чита
+  selTo.value = 1;   // Забайкальск
+
+  // Инициализация карты с подложкой Яндекс.Карт
+  const map = L.map('yandex-map-box').setView([54.5, 95.0], 3);
+  L.tileLayer('https://yandex.net{x}&y={y}&z={z}&scale=1&lang=ru_RU', {
+    attribution: '© Яндекс.Карты',
+    maxZoom: 18
+  }).addTo(map);
+
+  let routeLayer = L.layerGroup().addTo(map);
+
+  // Расчёт расстояния по магистрали с коэффициентом извилистости пути (1.24)
+  function calcRailRoadKm(c1, c2) {
+    if (c1[0] === c2[0]) return 50;
+    const R = 6371;
+    const dLat = (c2[1] - c1[1]) * Math.PI / 180;
+    const dLon = (c2[2] - c1[2]) * Math.PI / 180;
+    const a = Math.sin(dLat / 2) ** 2 +
+              Math.cos(c1[1] * Math.PI / 180) * Math.cos(c2[1] * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+    const straightKm = R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    return Math.round(straightKm * 1.24);
+  }
+
+  function swapCities() {
+    const tmp = selFrom.value;
+    selFrom.value = selTo.value;
+    selTo.value = tmp;
+    recalcAll();
+  }
+
+  function switchTab(id, btn) {
     document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     document.getElementById(id).classList.add('active');
     btn.classList.add('active');
+    if (id === 'tab-route') setTimeout(() => map.invalidateSize(), 100);
   }
 
-  function setTrafficMode(mode) {
-    const isPeak = mode === 'peak';
-    const nodes = [
-      { name: 'Ст. Чита-II', desc: 'Формирование составов', cls: '' },
-      { name: 'Ст. Карымская', desc: 'Стыковой узел Транссиба', cls: isPeak ? 'warn' : '' },
-      { name: 'Ст. Борзя', desc: 'Южный ход ЗабЖД', cls: '' },
-      { name: 'МАПП Забайкальск', desc: isPeak ? 'Очередь на перегруз 1435 мм' : 'Перегруз в штатном графике', cls: isPeak ? 'crit' : '' }
-    ];
-    document.getElementById('corridor-nodes').innerHTML = nodes.map((n, i) => `
-      <div class="node-box ${n.cls}">
-        <div style="font-weight:800; color:#fff; font-size:14px;">${n.name}</div>
-        <div style="font-size:11.5px; color:#94a3b8; margin-top:4px;">${n.desc}</div>
-      </div>
-      ${i < nodes.length - 1 ? `<div class="link-line"><span>Ж/Д + А-350</span></div>` : ''}
-    `).join('');
+  function recalcAll() {
+    const cFrom = RU_CITIES[Number(selFrom.value)];
+    const cTo = RU_CITIES[Number(selTo.value)];
+    const dist = calcRailRoadKm(cFrom, cTo);
 
-    document.getElementById('m-cap').innerText = isPeak ? '118% (Перегруз)' : '94% (Норма)';
-    document.getElementById('m-gauge').innerText = isPeak ? '14.0 часов' : '4.5 часа';
-    document.getElementById('m-auto').innerText = isPeak ? 'Рекомендован автообход' : 'Свободно';
-    document.getElementById('m-rec-text').innerText = isPeak
-      ? 'Переключить срочные партии на автопоезда по А-350'
-      : 'Оптимальна прямая Ж/Д отправка до ст. Забайкальск';
-  }
+    const mode = document.getElementById('tr-mode').value;
+    const [cargoKey, cargoName] = document.getElementById('cargo-type').value.split('|');
+    const weight = Math.max(1, Number(document.getElementById('cargo-weight').value));
+    const vol = Math.max(1, Number(document.getElementById('cargo-vol').value));
 
-  function calculateLogistics() {
-    const [distStr, routeName] = document.getElementById('inp-route').value.split('|');
-    const dist = Number(distStr);
-    const mode = document.getElementById('inp-mode').value;
-    const [cargoType, cargoName] = document.getElementById('inp-cargo').value.split('|');
-    const weight = Math.max(1, Number(document.getElementById('inp-weight').value));
-    const vol = Math.max(1, Number(document.getElementById('inp-vol').value));
-
-    let unitCap = 68, unitVol = 88, psName = 'Полувагон люковый мод. 12-196-02 (г/п 75 т)', ratePerTkm = 4.6, speedPerDay = 330;
-
+    let unitCap = 68, unitVol = 88, psDesc = 'Полувагон люковый мод. 12-196-02 (г/п 75 т)', rate = 4.6, spd = 340;
     if (mode === 'auto') {
       unitCap = 20; unitVol = 82;
-      psName = 'Магистральный автопоезд КамАЗ-54901 + полуприцеп 13.6 м (г/п 20 т)';
-      ratePerTkm = 7.4; speedPerDay = 550;
-    } else if (cargoType === 'container') {
+      psDesc = 'Автопоезд КамАЗ-54901 + полуприцеп шторный 13,6 м (г/п 20 т)';
+      rate = 7.5; spd = 560;
+    } else if (cargoKey === 'container') {
       unitCap = 66; unitVol = 76;
-      psName = 'Фитинговая платформа мод. 13-2114 с 2×20-фут. контейнерами (г/п 72 т)';
-      ratePerTkm = 4.9;
-    } else if (cargoType === 'packaged') {
+      psDesc = 'Фитинговая платформа мод. 13-2114 с 2×20-фут. контейнерами (г/п 72 т)';
+      rate = 4.9;
+    } else if (cargoKey === 'pallet') {
       unitCap = 64; unitVol = 138;
-      psName = 'Крытый грузовой вагон мод. 11-2135 (объём 138 м³, г/п 68 т)';
-      ratePerTkm = 5.1;
+      psDesc = 'Крытый грузовой вагон мод. 11-2135 (объём 138 м³, г/п 68 т)';
+      rate = 5.1;
     }
-
     if (mode === 'multi') {
-      ratePerTkm = 5.6;
-      psName += ' + автовывоз до склада получателя';
+      rate = 5.6;
+      psDesc += ' + автодоставка «последней мили»';
     }
 
-    const unitsByMass = Math.ceil(weight / unitCap);
-    const unitsByVol = Math.ceil(vol / unitVol);
-    const units = Math.max(unitsByMass, unitsByVol);
-
+    const units = Math.max(Math.ceil(weight / unitCap), Math.ceil(vol / unitVol));
     const tkm = Math.round(weight * dist);
-    const cost = Math.round(tkm * ratePerTkm + units * 14500);
-    const days = Math.max(1, (dist / speedPerDay + (mode === 'multi' ? 0.8 : 0.4))).toFixed(1);
+    const cost = Math.round(tkm * rate + units * 14500);
+    const days = Math.max(1, (dist / spd + (mode === 'multi' ? 0.8 : 0.4))).toFixed(1);
 
-    const lastUnitMassPct = Math.min(100, Math.round(((weight / units) / unitCap) * 100));
-    const lastUnitVolPct = Math.min(100, Math.round(((vol / units) / unitVol) * 100));
+    const massPct = Math.min(100, Math.round(((weight / units) / unitCap) * 100));
+    const volPct = Math.min(100, Math.round(((vol / units) / unitVol) * 100));
 
-    document.getElementById('res-ps').innerText = `${units} ед. ПС`;
-    document.getElementById('res-time').innerText = `${days} сут.`;
-    document.getElementById('res-cost').innerText = `${cost.toLocaleString('ru-RU')} ₽`;
-    document.getElementById('res-tkm').innerText = `${tkm.toLocaleString('ru-RU')} т·км`;
-    document.getElementById('res-ps-name').innerText = psName;
-    document.getElementById('res-ps-note').innerText =
-      `Коэффициент использования грузоподъёмности: ${lastUnitMassPct}%, вместимости: ${lastUnitVolPct}%. Нагрузка на ось в пределах норматива.`;
+    document.getElementById('out-dist').innerText = `${dist.toLocaleString('ru-RU')} км`;
+    document.getElementById('out-units').innerText = `${units} ед. ПС`;
+    document.getElementById('out-days').innerText = `${days} сут.`;
+    document.getElementById('out-cost').innerText = `${cost.toLocaleString('ru-RU')} ₽`;
+    document.getElementById('out-ps-desc').innerText = psDesc;
+    document.getElementById('out-ps-extra').innerText =
+      `Грузооборот: ${tkm.toLocaleString('ru-RU')} т·км • Использование г/п: ${massPct}%, вместимости: ${volPct}%.`;
 
-    document.getElementById('lbl-mass-pct').innerText = lastUnitMassPct + '%';
-    document.getElementById('bar-mass').style.width = lastUnitMassPct + '%';
-    document.getElementById('bar-mass').innerText = lastUnitMassPct + '%';
-    document.getElementById('lbl-vol-pct').innerText = lastUnitVolPct + '%';
-    document.getElementById('bar-vol').style.width = lastUnitVolPct + '%';
-    document.getElementById('bar-vol').innerText = lastUnitVolPct + '%';
-    document.getElementById('svg-cargo-block').setAttribute('width', Math.round(560 * (lastUnitVolPct / 100)));
+    // Обновляем вкладку загрузки
+    document.getElementById('txt-mass-pct').innerText = massPct + '%';
+    document.getElementById('bar-mass-el').style.width = massPct + '%';
+    document.getElementById('bar-mass-el').innerText = massPct + '%';
+    document.getElementById('txt-vol-pct').innerText = volPct + '%';
+    document.getElementById('bar-vol-el').style.width = volPct + '%';
+    document.getElementById('bar-vol-el').innerText = volPct + '%';
+    document.getElementById('tbl-axle').innerText = mode === 'auto' ? '9,4 тс/ось (норма 10 тс)' : (16 + (massPct / 100) * 6.5).toFixed(1) + ' тс/ось';
 
+    // Отрисовка маршрута на карте Яндекса
+    routeLayer.clearLayers();
+    const p1 = [cFrom[1], cFrom[2]];
+    const p2 = [cTo[1], cTo[2]];
+
+    L.marker(p1).addTo(routeLayer).bindPopup(`<b>Отправление:</b> ${cFrom[0]}`).openPopup();
+    L.marker(p2).addTo(routeLayer).bindPopup(`<b>Назначение:</b> ${cTo[0]}<br>Расстояние: ${dist} км`);
+
+    const lineColor = mode === 'auto' ? '#dc2626' : '#1d4ed8';
+    const poly = L.polyline([p1, p2], { color: lineColor, weight: 4, dashArray: mode === 'multi' ? '10, 8' : null }).addTo(routeLayer);
+    map.fitBounds(poly.getBounds(), { padding: [45, 45], maxZoom: 7 });
+
+    // Печатная накладная
     const today = new Date().toLocaleDateString('ru-RU');
-    document.getElementById('doc-preview').innerHTML = `
-      <div style="text-align:center; font-weight:bold; font-size:18px;">ТРАНСПОРТНАЯ НАКЛАДНАЯ / ВАГОННЫЙ ЛИСТ № ЗБ-${Math.floor(1000 + Math.random()*9000)}</div>
-      <div style="text-align:center; font-size:13px; margin-bottom:14px;">Дата оформления: ${today} г. • Забайкальский транспортный узел</div>
+    document.getElementById('doc-sheet-box').innerHTML = `
+      <div style="text-align:center; font-weight:bold; font-size:18px;">ТРАНСПОРТНАЯ НАКЛАДНАЯ № ЛГ-${Math.floor(10000 + Math.random()*89999)}</div>
+      <div style="text-align:center; font-size:13px; margin-bottom:16px;">Дата оформления: ${today} г. • Автоматизированное рабочее место логиста</div>
       <table>
-        <tr><th>1. Грузоотправитель</th><td>ООО «ЗабайкалЛогистик» (г. Чита)</td></tr>
-        <tr><th>2. Маршрут перевозки</th><td><b>${routeName}</b> (${dist} км)</td></tr>
-        <tr><th>3. Наименование груза</th><td>${cargoName}</td></tr>
-        <tr><th>4. Масса брутто / Объём</th><td><b>${weight} т</b> / <b>${vol} м³</b></td></tr>
-        <tr><th>5. Подвижной состав</th><td>${psName} — <b>${units} ед.</b></td></tr>
-        <tr><th>6. Нормативный срок доставки</th><td>${days} суток</td></tr>
-        <tr><th>7. Стоимость перевозки</th><td><b>${cost.toLocaleString('ru-RU')} руб.</b> (вкл. НДС)</td></tr>
+        <tr><th style="width:36%;">1. Пункт отправления</th><td><b>${cFrom[0]}</b></td></tr>
+        <tr><th>2. Пункт назначения</th><td><b>${cTo[0]}</b></td></tr>
+        <tr><th>3. Тарифное расстояние</th><td>${dist.toLocaleString('ru-RU')} км</td></tr>
+        <tr><th>4. Наименование груза</th><td>${cargoName}</td></tr>
+        <tr><th>5. Масса брутто / Объём</th><td><b>${weight} т</b> / <b>${vol} м³</b></td></tr>
+        <tr><th>6. Подвижной состав</th><td>${psDesc} — <b>${units} ед.</b></td></tr>
+        <tr><th>7. Нормативный срок доставки</th><td>${days} суток</td></tr>
+        <tr><th>8. Итого провозная плата</th><td><b>${cost.toLocaleString('ru-RU')} руб.</b> (в т.ч. НДС 20%)</td></tr>
       </table>
-      <div style="margin-top:24px; display:flex; justify-content:space-between; font-size:13px;">
-        <div>Диспетчер-логист: ______________ / Студент ЧПТК /</div>
-        <div>Груз к перевозке принял: ______________</div>
+      <div style="margin-top:28px; display:flex; justify-content:space-between; font-size:13.5px;">
+        <div>Диспетчер-логист: _____________________</div>
+        <div>Груз к перевозке принял: _____________________</div>
       </div>
     `;
   }
 
-  setTrafficMode('normal');
-  calculateLogistics();
+  recalcAll();
 </script>
 </body>
 </html>
